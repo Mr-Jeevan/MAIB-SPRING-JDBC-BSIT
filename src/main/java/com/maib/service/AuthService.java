@@ -10,6 +10,7 @@ import com.maib.dto.LoginRequestDTO;
 import com.maib.dto.LoginResponseDTO;
 import com.maib.dto.RegisterRequestDTO;
 import com.maib.dto.UserResponseDTO;
+import com.maib.exception.AccountStatusException;
 import com.maib.exception.DuplicateResourceException;
 import com.maib.exception.InvalidCredentialsException;
 import com.maib.model.User;

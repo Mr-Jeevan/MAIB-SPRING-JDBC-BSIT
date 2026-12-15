@@ -83,7 +83,7 @@ public class UserService {
 			throw new AccountStatusException("Account is already INACTIVE");
 		}
 
-		userRepository.updateStatus(user.getId(), UserStatus.INACTIVE.name());
+		userRepository.updateStatus(user.getId(), UserStatus.INACTIVE);
 
 		User deactivatedUser = userRepository.findByUsername(username)
 				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
