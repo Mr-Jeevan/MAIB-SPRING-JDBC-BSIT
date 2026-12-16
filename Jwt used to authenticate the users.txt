@@ -1,0 +1,60 @@
+Jwt used to authenticate the users without the session.
+
+flow:
+	the server authenticates the user and creates JWT during the login
+	 where the jwt generator creates and signs the jwt that contains claims 
+	  such as userid, role and expiration time
+	
+	which then returned to the client by the server
+
+	jwt has 3 parts
+		header, payload, signature
+
+		header - contains the token type and signing algorithm
+		payload - contains claims such as userid, role and expiry time
+		signature - ensures the token has not been modified and was signed using the 
+
+		header:{"alg":"HS256", "type":"JWT"}
+		payload:{"name":"jeevan", "role":"user"}
+				 the both header and payload combined is called Data
+	
+
+ JWT TYPE: is jwt but when it sent to the client, we cant send it just like that 
+ but before that we use a container called bearer. 
+  HTTP one of the rule is bearer scheme. 
+	
+SIGNING ALGO: is a key to make a SECRET STAMP that will help to check if the token itself is modified or not, if any one char is changed, the server rejects the token.
+	eg HS256 - this has one key, for making the token and checking the token
+	   RS256 - has two keys, Private and public key, server has the private key to make the stamp, everything can have public key to check the stamp
+
+after the encoding of header and payload separately to be like a string format, they 
+ will be joined with a dot, represented to be one String called as data.
+	eg encoded header: kdjfnkdfnldjn
+	   encoded payload: dfjkpoemowfnoco
+		Data: kdjfnkdfnldjn.dfjkpoemowfnoco
+
+then that data will be comibined with a secret key,( they are in the properties file) to get the output of called SIGNATURE
+
+SO THE FINAL JWT KEY LOOKS LIKE
+	ENCODED HEADER . ENCODED PAYLOAD. SIGNATURE
+	where the signature is the result of using an algorithm like hs256 that utilises data and the secret key/.
+
+this final key is fully sent to the client can be stored in cookie, session, or localstorage, cookie is most secure. (theres another called memory)
+
+so when a request goes to the server, the server creates the signature from scratch, using the secretkey and the algorithm to match the signature, if both matches it authenticates, if not it rejects.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		

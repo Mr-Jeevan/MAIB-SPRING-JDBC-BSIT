@@ -22,8 +22,8 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.csrf(AbstractHttpConfigurer::disable)
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.authorizeHttpRequests(auth -> auth.requestMatchers("/api/maib/auth/register", "/api/maib/auth/login")
-						.permitAll().requestMatchers("/api/maib/users").hasRole("ADMIN").anyRequest().authenticated())
+				.authorizeHttpRequests(auth -> auth.requestMatchers("/maib/auth/register", "maib/auth/login")
+						.permitAll().requestMatchers("/maib/users").hasRole("ADMIN").anyRequest().authenticated())
 				.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
 		return http.build();

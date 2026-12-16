@@ -20,7 +20,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/maib/transactions")
+@RequestMapping("/maib/transactions")
 @RequiredArgsConstructor
 public class TransactionController {
 

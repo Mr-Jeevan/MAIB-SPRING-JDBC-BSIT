@@ -20,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/maib/auth")
+@RequestMapping("/maib/auth")
 @RequiredArgsConstructor
 public class AuthController {
 
