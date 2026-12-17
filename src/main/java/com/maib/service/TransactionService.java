@@ -46,8 +46,7 @@ public class TransactionService {
 				.description("Cash/Online Deposit of " + request.getAmount()).status("SUCCESS").build();
 
 		transactionRepository.save(tx);
-		log.info("Deposit completed | account={} | amount={} | ref={}", user.getAccountNumber(), request.getAmount(),
-				refNumber);
+		log.info("Deposit completed | account={} | amount={} ", user.getAccountNumber(), request.getAmount());
 		return tx;
 	}
 
@@ -82,27 +81,26 @@ public class TransactionService {
 	public Transaction transfer(String username, TransferRequestDTO request) {
 		User sender = getAuthenticatedUser(username);
 
-		// Prevent self-transfer
+		// block self transfer
 		if (sender.getAccountNumber().equalsIgnoreCase(request.getBeneficiaryAccountNumber().trim())) {
 			throw new IllegalArgumentException("Cannot transfer money to your own account");
 		}
 
-		// Lookup beneficiary & auto-fill beneficiary name
+		// find and autofill ben details
 		User beneficiary = userRepository.findByAccountNumber(request.getBeneficiaryAccountNumber().trim())
 				.orElseThrow(() -> new ResourceNotFoundException(
 						"Beneficiary account not found: " + request.getBeneficiaryAccountNumber()));
 
-		// Check sender balance
+		// user balance check
 		if (sender.getBalance().compareTo(request.getAmount()) < 0) {
 			throw new InsufficientBalanceException(
 					"Insufficient balance for transfer. Available: " + sender.getBalance());
 		}
 
-		// Compute new balances
 		BigDecimal senderNewBalance = sender.getBalance().subtract(request.getAmount());
 		BigDecimal beneficiaryNewBalance = beneficiary.getBalance().add(request.getAmount());
 
-		// Atomic balance updates
+		// this update is atomic cos of @transactional
 		userRepository.updateBalance(sender.getId(), senderNewBalance);
 		userRepository.updateBalance(beneficiary.getId(), beneficiaryNewBalance);
 
@@ -113,9 +111,8 @@ public class TransactionService {
 		// 1. Sender Debit Record
 		Transaction debitTx = Transaction.builder().userId(sender.getId()).beneficiaryUserId(beneficiary.getId())
 				.accountNumber(sender.getAccountNumber()).senderAddress(request.getSenderAddress())
-				.beneficiaryAccountNumber(beneficiary.getAccountNumber()).beneficiaryName(beneficiary.getFullName()) // Auto-filled
-																														// from
-																														// DB!
+				.beneficiaryAccountNumber(beneficiary.getAccountNumber()).beneficiaryName(beneficiary.getFullName())
+
 				.beneficiaryAddress(request.getBeneficiaryAddress()).transactionType("TRANSFER_DEBIT")
 				.amount(request.getAmount()).balanceAfter(senderNewBalance).purpose(request.getPurpose())
 				.remarks(request.getRemarks()).referenceNumber(baseRef + "-DR").channel(channel)
