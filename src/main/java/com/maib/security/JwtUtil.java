@@ -22,7 +22,7 @@ public class JwtUtil {
 
 	@Value("${maib.security.jwt-expiration-ms}")
 	private long jwtExpirationMs;
-
+	// this is created with hs256 where the byte format of the secret key is used
 	private SecretKey signingKey;
 
 	@PostConstruct
@@ -34,7 +34,6 @@ public class JwtUtil {
 		this.signingKey = Keys.hmacShaKeyFor(keyBytes);
 	}
 
-	// Generate a signed JWT containing username and role
 	public String generateToken(String username, String role) {
 		Date now = new Date();
 		Date expiryDate = new Date(now.getTime() + jwtExpirationMs);
@@ -43,17 +42,14 @@ public class JwtUtil {
 				.signWith(signingKey).compact();
 	}
 
-	// Extract username (subject) from token
 	public String extractUsername(String token) {
 		return parseClaims(token).getSubject();
 	}
 
-	// Extract role claim from token
 	public String extractRole(String token) {
 		return parseClaims(token).get("role", String.class);
 	}
 
-	// Validate signature and expiration
 	public boolean validateToken(String token) {
 		try {
 			parseClaims(token);

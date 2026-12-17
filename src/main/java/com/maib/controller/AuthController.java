@@ -28,37 +28,29 @@ public class AuthController {
 
 	@PostMapping("/register")
 	public ResponseEntity<ApiResponse<UserResponseDTO>> register(@Valid @RequestBody RegisterRequestDTO request) {
-
-		log.info("REQUEST_RECEIVED | POST /api/maib/auth/register | username={}", request.getUsername());
-
+		log.info("recieved Request {}", request.getUsername());
 		UserResponseDTO createdUser = authService.register(request);
-
-		log.info("OUTCOME=SUCCESS | POST /api/maib/auth/register | accountNumber={}", createdUser.getAccountNumber());
-
+		log.info("Service success | POST /maib/auth/register | accountNumber={}", createdUser.getAccountNumber());
 		return ResponseEntity.status(HttpStatus.CREATED)
 				.body(ApiResponse.success("User registered successfully", createdUser));
+
 	}
 
 	@PostMapping("/login")
 	public ResponseEntity<ApiResponse<LoginResponseDTO>> login(@Valid @RequestBody LoginRequestDTO request) {
-
-		log.info("REQUEST_RECEIVED | POST /api/maib/auth/login | username={}", request.getUsername());
-
+		log.info("recieved Request {}", request.getUsername());
 		LoginResponseDTO loginResponse = authService.login(request);
-
-		log.info("OUTCOME=SUCCESS | POST /api/maib/auth/login | username={}", loginResponse.getUsername());
-
+		log.info("Service success {}", loginResponse.getUsername());
 		return ResponseEntity.ok(ApiResponse.success("Login successful", loginResponse));
 	}
 
 	@PostMapping("/logout")
 	public ResponseEntity<ApiResponse<Void>> logout(org.springframework.security.core.Authentication authentication) {
 		String username = (authentication != null) ? authentication.getName() : "unknown";
-		log.info("REQUEST_RECEIVED | POST /api/maib/auth/logout | username={}", username);
+		log.info("recieved Request {}", username);
 
 		org.springframework.security.core.context.SecurityContextHolder.clearContext();
-
-		log.info("OUTCOME=SUCCESS | POST /api/maib/auth/logout | username={}", username);
+		log.info("Service success {}", username);
 		return ResponseEntity.ok(ApiResponse.success("Logged out successfully. Please discard your JWT token.", null));
 	}
 }

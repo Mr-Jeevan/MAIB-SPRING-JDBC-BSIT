@@ -34,7 +34,7 @@ public class AuthService {
 
 	@Transactional
 	public UserResponseDTO register(RegisterRequestDTO request) {
-		// 1. Validate uniqueness (never log passwords!)
+		// 1 Validate uniqueness (never log passwords!)
 		if (userRepository.findByUsername(request.getUsername()).isPresent()) {
 			throw new DuplicateResourceException("Username '" + request.getUsername() + "' is already taken");
 		}
@@ -45,13 +45,13 @@ public class AuthService {
 			throw new DuplicateResourceException("Mobile number '" + request.getMobile() + "' is already registered");
 		}
 
-		// 2. Generate unique 14-char Account Number (e.g., MAIB1049283746)
+		// 2 Generate unique 14-char Account Number (e.g., MAIB1049283746)
 		String accountNumber = generateUniqueAccountNumber();
 
-		// 3. Encrypt password using AES-256 (Trainer Requirement)
+		// 3 Encrypt password using AES-256 (Trainer Requirement)
 		String encryptedPassword = aesEncryptionUtil.encrypt(request.getPassword());
 
-		// 4. Build User entity with default USER role & 0.00 balance
+		// 4 Build User entity with default USER role & 0.00 balance
 		User newUser = User.builder().accountNumber(accountNumber).fullName(request.getFullName())
 				.username(request.getUsername()).email(request.getEmail()).mobile(request.getMobile())
 				.password(encryptedPassword).role("USER").balance(BigDecimal.ZERO).build();
@@ -59,14 +59,14 @@ public class AuthService {
 		// 5. Persist to MySQL
 		userRepository.save(newUser);
 
-		// 6. Fetch saved user so DB-generated id & createdAt are populated
+		// 6 Fetch saved user so DB-generated id & createdAt are populated
 		User savedUser = userRepository.findByUsername(request.getUsername())
 				.orElseThrow(() -> new RuntimeException("Failed to retrieve newly registered user"));
 
 		log.info("User registered successfully | username={} | accountNumber={}", savedUser.getUsername(),
 				savedUser.getAccountNumber());
 
-		// 7. Map Model -> UserResponseDTO (hides encrypted password)
+		// 7 Map Model -> UserResponseDTO (hides encrypted password)
 		return mapToUserResponseDTO(savedUser);
 	}
 
@@ -87,7 +87,6 @@ public class AuthService {
 	}
 
 	public LoginResponseDTO login(LoginRequestDTO request) {
-		// 1. Fetch user by username
 		User user = userRepository.findByUsername(request.getUsername())
 				.orElseThrow(() -> new InvalidCredentialsException("Invalid username or password"));
 
@@ -95,18 +94,15 @@ public class AuthService {
 			throw new AccountStatusException("Account is " + user.getStatus() + ". Please contact support.");
 		}
 
-		// 2. Decrypt stored password using AES-256 (Trainer Requirement)
 		String decryptedPassword = aesEncryptionUtil.decrypt(user.getPassword());
 
-		// 3. Compare decrypted password with raw user input
 		if (!decryptedPassword.equals(request.getPassword())) {
 			throw new InvalidCredentialsException("Invalid username or password");
 		}
 
-		// 4. Generate signed JWT token
 		String token = jwtUtil.generateToken(user.getUsername(), user.getRole());
 
-		log.info("User authenticated successfully | username={} | role={}", user.getUsername(), user.getRole());
+		log.info("User Aunthenticated and generated token{}", user.getUsername(), user.getRole());
 
 		// 5. Return JWT + safe user metadata
 		return LoginResponseDTO.builder().token(token).tokenType("Bearer").username(user.getUsername())

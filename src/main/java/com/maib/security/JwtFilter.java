@@ -33,21 +33,29 @@ public class JwtFilter extends OncePerRequestFilter {
 		if (authHeader != null && authHeader.startsWith("Bearer ")) {
 			String token = authHeader.substring(7);
 
+			// validates if the token is not modified
 			if (jwtUtil.validateToken(token)) {
 				String username = jwtUtil.extractUsername(token);
 				String role = jwtUtil.extractRole(token);
 
+				log.info("validated token for the user:{}", username);
+
+				// sets the userdetails to the authentication object of the spring security
+				// SecurityContextHolder is a holder of the aunthenticated user
 				if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+					// SimpleGrantedAuthority represents the permision
 					SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
 
 					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(username,
 							null, Collections.singletonList(authority));
-
+					// WebAuthenticationDetailsSource is used to add clients ipaddress and session
+					// id only if availbale.
 					authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+					// here i set the details to this SecurityContextHolder
 					SecurityContextHolder.getContext().setAuthentication(authToken);
 				}
 			} else {
-				log.warn("Invalid or expired JWT token received for URI: {}", request.getRequestURI());
+				log.warn("Invalid token{}", request.getRequestURI());
 			}
 		}
 

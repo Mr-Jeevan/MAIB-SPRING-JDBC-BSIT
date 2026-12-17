@@ -1,0 +1,3 @@
+register:
+	from the registerRequestDto, has constraints, and checked valid at the register method,
+	 calls authservice.register() and passes the request

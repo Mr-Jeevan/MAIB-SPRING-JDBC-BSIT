@@ -18,10 +18,10 @@ public class AesEncryptionUtil {
 
 	@Value("${maib.security.aes-secret-key}")
 	private String secretkey;
-
+	// this is a format that java's Cryptographic apis can use
 	private SecretKeySpec secretKeySpec;
 
-	@PostConstruct
+	@PostConstruct // this tells after creating this class beans, run this method
 	public void init() {
 		byte[] keyBytes = secretkey.getBytes(StandardCharsets.UTF_8);
 		if (keyBytes.length != 32) {
