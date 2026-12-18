@@ -19,27 +19,78 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class UserRepository {
 
+	private static final String SQL_INSERT_USER = """
+			INSERT INTO users ( account_number, full_name, username,email,mobile,password,role, status,balance	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+			""";
+
+	private static final String SQL_SELECT_BY_USERNAME = """
+			SELECT * FROM users WHERE username = ?
+			""";
+
+	private static final String SQL_SELECT_BY_EMAIL = """
+			SELECT * FROM users WHERE email = ?
+			""";
+
+	private static final String SQL_SELECT_BY_MOBILE = """
+			SELECT * FROM users WHERE mobile = ?
+			""";
+
+	private static final String SQL_SELECT_BY_ACCOUNT_NUMBER = """
+			SELECT * FROM users WHERE account_number = ?
+			""";
+
+	private static final String SQL_SELECT_ALL = """
+			SELECT * FROM users ORDER BY created_at DESC
+			""";
+
+	private static final String SQL_UPDATE_BALANCE = """
+			UPDATE users SET balance = ? WHERE id = ?
+			""";
+
+	private static final String SQL_UPDATE_PROFILE = """
+			UPDATE users SET full_name = ?, email = ?, mobile = ? WHERE id = ?
+			""";
+
+	private static final String SQL_UPDATE_PASSWORD = """
+			UPDATE users
+			SET password = ?
+			WHERE id = ?
+			""";
+
+	private static final String SQL_UPDATE_STATUS = """
+			UPDATE users
+			SET status = ?
+			WHERE id = ?
+			""";
+
+	private static final String SQL_EXISTS_BY_EMAIL_AND_ID_NOT = """
+			SELECT COUNT(*)
+			FROM users
+			WHERE email = ?
+			  AND id <> ?
+			""";
+
+	private static final String SQL_EXISTS_BY_MOBILE_AND_ID_NOT = """
+			SELECT COUNT(*)
+			FROM users
+			WHERE mobile = ?
+			  AND id <> ?
+			""";
+
 	private final JdbcTemplate jdbcTemplate;
 
 	private final RowMapper<User> userRowMapper = new BeanPropertyRowMapper<>(User.class);
 
 	public int save(User user) {
-		String sql = """
-				INSERT INTO users (account_number, full_name, username, email, mobile, password, role, status, balance)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-				""";
-
 		String statusValue = (user.getStatus() != null) ? user.getStatus().name() : UserStatus.ACTIVE.name();
 
-		return jdbcTemplate.update(sql, user.getAccountNumber(), user.getFullName(), user.getUsername(),
+		return jdbcTemplate.update(SQL_INSERT_USER, user.getAccountNumber(), user.getFullName(), user.getUsername(),
 				user.getEmail(), user.getMobile(), user.getPassword(), user.getRole(), statusValue, user.getBalance());
 	}
 
 	public Optional<User> findByUsername(String username) {
-		String sql = "SELECT * FROM users WHERE username = ?";
-
 		try {
-			User user = jdbcTemplate.queryForObject(sql, userRowMapper, username);
+			User user = jdbcTemplate.queryForObject(SQL_SELECT_BY_USERNAME, userRowMapper, username);
 			return Optional.ofNullable(user);
 		} catch (EmptyResultDataAccessException e) {
 			return Optional.empty();
@@ -47,10 +98,8 @@ public class UserRepository {
 	}
 
 	public Optional<User> findByEmail(String email) {
-		String sql = "SELECT * FROM users WHERE email = ?";
-
 		try {
-			User user = jdbcTemplate.queryForObject(sql, userRowMapper, email);
+			User user = jdbcTemplate.queryForObject(SQL_SELECT_BY_EMAIL, userRowMapper, email);
 			return Optional.ofNullable(user);
 		} catch (EmptyResultDataAccessException e) {
 			return Optional.empty();
@@ -58,10 +107,8 @@ public class UserRepository {
 	}
 
 	public Optional<User> findByMobile(String mobile) {
-		String sql = "SELECT * FROM users WHERE mobile = ?";
-
 		try {
-			User user = jdbcTemplate.queryForObject(sql, userRowMapper, mobile);
+			User user = jdbcTemplate.queryForObject(SQL_SELECT_BY_MOBILE, userRowMapper, mobile);
 			return Optional.ofNullable(user);
 		} catch (EmptyResultDataAccessException e) {
 			return Optional.empty();
@@ -69,9 +116,8 @@ public class UserRepository {
 	}
 
 	public Optional<User> findByAccountNumber(String accountNumber) {
-		String sql = "SELECT * FROM users WHERE account_number = ?";
 		try {
-			User user = jdbcTemplate.queryForObject(sql, userRowMapper, accountNumber);
+			User user = jdbcTemplate.queryForObject(SQL_SELECT_BY_ACCOUNT_NUMBER, userRowMapper, accountNumber);
 			return Optional.ofNullable(user);
 		} catch (EmptyResultDataAccessException e) {
 			return Optional.empty();
@@ -79,39 +125,32 @@ public class UserRepository {
 	}
 
 	public List<User> findAll() {
-		String sql = "SELECT * FROM users ORDER BY created_at DESC";
-		return jdbcTemplate.query(sql, userRowMapper);
+		return jdbcTemplate.query(SQL_SELECT_ALL, userRowMapper);
 	}
 
 	public int updateBalance(Integer userId, BigDecimal newBalance) {
-		String sql = "UPDATE users SET balance = ? WHERE id = ?";
-		return jdbcTemplate.update(sql, newBalance, userId);
+		return jdbcTemplate.update(SQL_UPDATE_BALANCE, newBalance, userId);
 	}
 
 	public int updateProfile(Integer userId, String fullName, String email, String mobile) {
-		String sql = "UPDATE users SET full_name = ?, email = ?, mobile = ? WHERE id = ?";
-		return jdbcTemplate.update(sql, fullName, email, mobile, userId);
+		return jdbcTemplate.update(SQL_UPDATE_PROFILE, fullName, email, mobile, userId);
 	}
 
 	public int updatePassword(Integer userId, String encryptedPassword) {
-		String sql = "UPDATE users SET password = ? WHERE id = ?";
-		return jdbcTemplate.update(sql, encryptedPassword, userId);
+		return jdbcTemplate.update(SQL_UPDATE_PASSWORD, encryptedPassword, userId);
 	}
 
 	public int updateStatus(Integer userId, UserStatus status) {
-		String sql = "UPDATE users SET status = ? WHERE id = ?";
-		return jdbcTemplate.update(sql, status.name(), userId);
+		return jdbcTemplate.update(SQL_UPDATE_STATUS, status.name(), userId);
 	}
 
 	public boolean existsByEmailAndIdNot(String email, Integer userId) {
-		String sql = "SELECT COUNT(*) FROM users WHERE email = ? AND id <> ?";
-		Integer count = jdbcTemplate.queryForObject(sql, Integer.class, email, userId);
+		Integer count = jdbcTemplate.queryForObject(SQL_EXISTS_BY_EMAIL_AND_ID_NOT, Integer.class, email, userId);
 		return count != null && count > 0;
 	}
 
 	public boolean existsByMobileAndIdNot(String mobile, Integer userId) {
-		String sql = "SELECT COUNT(*) FROM users WHERE mobile = ? AND id <> ?";
-		Integer count = jdbcTemplate.queryForObject(sql, Integer.class, mobile, userId);
+		Integer count = jdbcTemplate.queryForObject(SQL_EXISTS_BY_MOBILE_AND_ID_NOT, Integer.class, mobile, userId);
 		return count != null && count > 0;
 	}
 }

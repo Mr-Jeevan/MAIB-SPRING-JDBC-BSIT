@@ -34,20 +34,23 @@ public class TransactionService {
 		User user = getAuthenticatedUser(username);
 
 		BigDecimal newBalance = user.getBalance().add(request.getAmount());
+
 		userRepository.updateBalance(user.getId(), newBalance);
 
 		String refNumber = generateReferenceNumber("DEP");
+
 		String channel = (request.getChannel() != null && !request.getChannel().isBlank()) ? request.getChannel()
 				: "ONLINE";
 
 		Transaction tx = Transaction.builder().userId(user.getId()).accountNumber(user.getAccountNumber())
 				.transactionType("DEPOSIT").amount(request.getAmount()).balanceAfter(newBalance)
 				.remarks(request.getRemarks()).referenceNumber(refNumber).channel(channel)
-				.description("Cash/Online Deposit of " + request.getAmount()).status("SUCCESS").build();
+				.description("Deposit of " + request.getAmount()).status("success").build();
 
 		transactionRepository.save(tx);
-		log.info("Deposit completed | account={} | amount={} ", user.getAccountNumber(), request.getAmount());
+		log.info("Deposit completed | amount={} ", request.getAmount());
 		return tx;
+
 	}
 
 	@Transactional

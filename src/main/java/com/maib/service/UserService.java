@@ -57,18 +57,16 @@ public class UserService {
 	public void changePassword(String username, ChangePasswordRequestDTO request) {
 		User user = findActiveUser(username);
 
-		// 1. Decrypt current stored password with AES-256 and verify oldPassword
 		String currentDecryptedPassword = aesEncryptionUtil.decrypt(user.getPassword());
 		if (!currentDecryptedPassword.equals(request.getOldPassword())) {
 			throw new InvalidCredentialsException("Old password is incorrect");
 		}
 
-		// 2. Prevent reusing the exact same password
+		// validates with old password to prevent updating with same password
 		if (request.getOldPassword().equals(request.getNewPassword())) {
 			throw new IllegalArgumentException("New password must be different from old password");
 		}
 
-		// 3. Encrypt new password using AES-256 and update DB
 		String newEncryptedPassword = aesEncryptionUtil.encrypt(request.getNewPassword());
 		userRepository.updatePassword(user.getId(), newEncryptedPassword);
 

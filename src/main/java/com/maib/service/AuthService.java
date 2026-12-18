@@ -70,26 +70,11 @@ public class AuthService {
 		return mapToUserResponseDTO(savedUser);
 	}
 
-	private String generateUniqueAccountNumber() {
-		String accountNumber;
-		do {
-			long number = 1_000_000_000L + (long) (RANDOM.nextDouble() * 9_000_000_000L);
-			accountNumber = "MAIB" + number;
-		} while (userRepository.findByAccountNumber(accountNumber).isPresent());
-		return accountNumber;
-	}
-
-	private UserResponseDTO mapToUserResponseDTO(User user) {
-		return UserResponseDTO.builder().id(user.getId()).accountNumber(user.getAccountNumber())
-				.fullName(user.getFullName()).username(user.getUsername()).email(user.getEmail())
-				.mobile(user.getMobile()).role(user.getRole()).balance(user.getBalance()).createdAt(user.getCreatedAt())
-				.build();
-	}
-
 	public LoginResponseDTO login(LoginRequestDTO request) {
 		User user = userRepository.findByUsername(request.getUsername())
 				.orElseThrow(() -> new InvalidCredentialsException("Invalid username or password"));
 
+		// checks if the account is active if not returns exception
 		if (user.getStatus() != null && user.getStatus() != UserStatus.ACTIVE) {
 			throw new AccountStatusException("Account is " + user.getStatus() + ". Please contact support.");
 		}
@@ -107,5 +92,21 @@ public class AuthService {
 		// 5. Return JWT + safe user metadata
 		return LoginResponseDTO.builder().token(token).tokenType("Bearer").username(user.getUsername())
 				.accountNumber(user.getAccountNumber()).role(user.getRole()).build();
+	}
+
+	private String generateUniqueAccountNumber() {
+		String accountNumber;
+		do {
+			long number = 1_000_000_000L + (long) (RANDOM.nextDouble() * 9_000_000_000L);
+			accountNumber = "MAIB" + number;
+		} while (userRepository.findByAccountNumber(accountNumber).isPresent());
+		return accountNumber;
+	}
+
+	private UserResponseDTO mapToUserResponseDTO(User user) {
+		return UserResponseDTO.builder().id(user.getId()).accountNumber(user.getAccountNumber())
+				.fullName(user.getFullName()).username(user.getUsername()).email(user.getEmail())
+				.mobile(user.getMobile()).role(user.getRole()).balance(user.getBalance()).createdAt(user.getCreatedAt())
+				.build();
 	}
 }
