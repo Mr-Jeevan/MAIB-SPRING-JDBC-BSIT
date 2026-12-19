@@ -42,19 +42,3 @@ SO THE FINAL JWT KEY LOOKS LIKE
 this final key is fully sent to the client can be stored in cookie, session, or localstorage, cookie is most secure. (theres another called memory)
 
 so when a request goes to the server, the server creates the signature from scratch, using the secretkey and the algorithm to match the signature, if both matches it authenticates, if not it rejects.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		

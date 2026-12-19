@@ -1,3 +1,98 @@
-register:
-	from the registerRequestDto, has constraints, and checked valid at the register method,
-	 calls authservice.register() and passes the request
+@component and @bean both used to create object
+@c is class level annotation
+@b is method level annotation
+
+
+@c is used on the custom classes that a programmer creates, 
+@b is used on the methods that invokes another class, which is not modifiable to have c annotation so we use this bean annotation to make it available in the ioc container.
+
+
+
+Aes encryption:
+	create a 32 char secret key 
+	convert it to bytes using utf_8
+	verify that it has 32 bytes
+	use secretKeyspec to create AES key object
+	
+	AES Starts here
+	
+	select aes algorithm for the cipher class,
+	select secret key and select encrypt mode
+	
+	convert the plain text to bytes which is ought to be encrypted
+	
+	use the doFinal() of cipher to perform the aes encryption
+	convert the bytes back to base64 String which is a hexadecimal values
+	
+	
+	get user object from the user
+
+	get user balance from the user ob
+	
+	update the balance by subtracting the req amount from the user balance
+	
+	as usual create refnum 
+	as usual set channel online if the channel is blank or null, if neither set to the req.channel
+	
+	create transaction ob from the transaction, // this is injected using  constructor
+	
+	use builder or setter methods to add to the transaction object
+
+save transaction ob using the transactionrepo.save method
+ and return tx
+
+
+TRANSFER :
+	
+	1. get the sender object
+
+	2. validations
+		check if the sender and ben accnt num are same, and return error, no transfer to self
+		check if the sender has enough balance, if not return not enough balance
+		check for ben accnt num existence, if not, return no ben id found
+	3. get ben ob
+
+	4. get the balance of both the sender and ben in separate variables
+
+	5. create new balance for the sender by subtracting the req.amnt from the sender balance
+	6. create new balance for the ben by adding the req.ammnt to the ben balance
+	
+	7. update both the sender and ben balance using userRepo.updatebalance separately
+	as the class has @Transactional annotation, this multi transaction is atomic 
+	
+	8. as usual create ref and set channel accordingly
+	
+	9. set variables from the req to the transaction ob using the builder or setter methods for both sender and ben and assign that to debittx and credittx
+	
+	10. save both using the transrepo.save 
+
+
+Update Password:
+	
+	1. get the user ob
+	2. get the stored password respective to the user and decrypt and compare with the req.password
+	3. validate that the newpassword and the old is not same 
+	4. encrypt the new with aes 
+	5. update the password with userob.updatepass
+
+deactivate accnt:
+	
+AES:
+	requirements:	algorithm(aes), secret key, secret key holder(secretKeySpec)
+
+steps:
+	1. using @postConstruct run a method when the class is created
+	that method performs a program on the secret key with an algorithm(aes 256) and that is stored in the secretkey holder
+	
+	2. encryption method:	where a class called cipher will do the calculation based on the algorithm given to it.
+		1. load the algorithm to the cipher
+		2. set to encryption mode and pass the secretkeyholder
+		3. get the text that needed to be encrypted, and convert it to bytes
+		4. the doFinal method in the cipher, holding the secretkey and algorithm applies on the byte format text and will result in the encrypted bytes
+		5. which is then encoded to string using the base64.
+	
+	3. Decrypt
+		1. cipher loads the same algo
+		2. set to decrypt mode and load the secretkey holder
+		3. the encrypted text was encoded before, now that is needed to be decoded with the help of the base64 again
+		4. it is then decrypted using the dofinal method of the cipher

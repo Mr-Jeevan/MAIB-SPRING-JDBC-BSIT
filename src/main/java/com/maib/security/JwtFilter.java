@@ -1,3 +1,4 @@
+
 package com.maib.security;
 
 import java.io.IOException;
@@ -10,8 +11,8 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.maib.exception.ResourceNotFoundException;
 import com.maib.model.User;
+import com.maib.model.UserStatus;
 import com.maib.repository.UserRepository;
 
 import jakarta.servlet.FilterChain;
@@ -36,42 +37,57 @@ public class JwtFilter extends OncePerRequestFilter {
 		String authHeader = request.getHeader("Authorization");
 
 		if (authHeader != null && authHeader.startsWith("Bearer ")) {
+
 			String token = authHeader.substring(7);
 
 			try {
-				// validates if the token is not modified
+
 				if (jwtUtil.validateToken(token)) {
+
 					String username = jwtUtil.extractUsername(token);
 					String role = jwtUtil.extractRole(token);
 
-					log.info("validated token for the user:{}", username);
+					if (username == null || role == null) {
+						throw new IllegalArgumentException("Invalid JWT");
+					}
 
 					User user = userRepo.findByUsername(username)
-							.orElseThrow(() -> new ResourceNotFoundException("User Not Found"));
+							.orElseThrow(() -> new IllegalArgumentException("User not found"));
 
-					// sets the userdetails to the authentication object of the spring security
-					// SecurityContextHolder is a holder of the aunthenticated user
-					if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-						// SimpleGrantedAuthority represents the permision
+					if (user.getStatus() != UserStatus.ACTIVE) {
+						throw new IllegalStateException("Account is not active");
+					}
+
+					if (SecurityContextHolder.getContext().getAuthentication() == null) {
 						SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);
 
+						// Create the Authentication object
 						UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
 								username, null, Collections.singletonList(authority));
-						// WebAuthenticationDetailsSource is used to add clients ipaddress and session
-						// id only if availbale.
-						authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-						// here i set the details to this SecurityContextHolder
-						SecurityContextHolder.getContext().setAuthentication(authToken);
-					}
-				} else {
-					log.warn("Invalid token{}", request.getRequestURI());
-				}
-			} catch (Exception e) {
-				// TODO: handle exception
-			}
 
+						// Add request details to the Authentication object
+						authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+
+						// Store authentication in SecurityContextHolder
+						SecurityContextHolder.getContext().setAuthentication(authToken);
+
+						log.info("JWT authentication successful | username={}", username);
+					}
+
+				} else {
+					log.warn("Invalid JWT | uri={}", request.getRequestURI());
+				}
+
+			} catch (Exception e) {
+
+				// Clear authentication if token validation fails
+				SecurityContextHolder.clearContext();
+
+				log.warn("JWT authentication failed | uri={} | reason={}", request.getRequestURI(), e.getMessage());
+			}
 		}
 
+		// Continue to the next filter
 		filterChain.doFilter(request, response);
 	}
 }
