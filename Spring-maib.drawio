@@ -1,0 +1,215 @@
+<mxfile host="Electron" pages="6">
+  <diagram id="cBfl0jU1CuBm5zd1M-ui" name="Page-0">
+    <mxGraphModel dx="3831" dy="1584" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="JZZEZREgrZ9Va3GdfJEN-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=1;arcSize=18;fontSize=13;fillColor=none;fontColor=#3399FF;" value="&lt;font style=&quot;font-size: 90px;&quot; face=&quot;Verdana&quot;&gt;&lt;b&gt;BLUESCOPE IT&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="197" width="745.8" x="-1171.8" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="JZZEZREgrZ9Va3GdfJEN-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 34px;&quot;&gt;Raghul Jeevanraj A&lt;/font&gt;" vertex="1">
+          <mxGeometry height="99.23" width="490.48" x="-1436" y="544.37" as="geometry" />
+        </mxCell>
+        <mxCell id="JZZEZREgrZ9Va3GdfJEN-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 34px;&quot;&gt;Banking Servlet Project&lt;/font&gt;" vertex="1">
+          <mxGeometry height="99.23" width="490.48" x="-701" y="544.37" as="geometry" />
+        </mxCell>
+        <mxCell id="JZZEZREgrZ9Va3GdfJEN-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 34px;&quot;&gt;&lt;b&gt;Trainee Project Review&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="99.23" width="490.48" x="-1044.1399999999999" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="E0xY4vZjI6Shg3ydedx_-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontColor=#CCCCCC;" value="19-12-26" vertex="1">
+          <mxGeometry height="30" width="122.3" x="-196" y="54" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Page-1" id="Rnfl1Y-Z4Z1N9_oXIu0M">
+    <mxGraphModel dx="1113" dy="1096" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="awM36DtQfq4kneNinA8t-1" edge="1" parent="1" source="awM36DtQfq4kneNinA8t-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="awM36DtQfq4kneNinA8t-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code style=&quot;&quot;&gt;&lt;b&gt;RegisterRequestDTO&lt;/b&gt;&lt;/code&gt;&amp;nbsp;- Carries and validates new user registration inputs.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="173" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=20;fontStyle=5" value="&lt;font style=&quot;font-size: 26px;&quot;&gt;Register (&lt;code style=&quot;&quot;&gt;POST /maib/auth/register&lt;/code&gt;)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="610" x="120" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-4" edge="1" parent="1" source="awM36DtQfq4kneNinA8t-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="awM36DtQfq4kneNinA8t-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code style=&quot;&quot;&gt;&lt;b&gt;AuthController -&lt;/b&gt;&lt;/code&gt;&amp;nbsp; Accepts the request and coordinates account creation.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="333" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-6" edge="1" parent="1" source="awM36DtQfq4kneNinA8t-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="awM36DtQfq4kneNinA8t-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code style=&quot;&quot;&gt;&lt;b&gt;AuthService&lt;/b&gt;&lt;/code&gt;&amp;nbsp;- Checks duplicates, encrypts password and builds the entity.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="493" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-8" edge="1" parent="1" source="awM36DtQfq4kneNinA8t-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="awM36DtQfq4kneNinA8t-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code style=&quot;&quot;&gt;&lt;b&gt;UserRepository&lt;/b&gt;&lt;/code&gt;&amp;nbsp;- Persists the new user row in MySQL via &lt;code style=&quot;&quot;&gt;JdbcTemplate&lt;/code&gt;.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="653" as="geometry" />
+        </mxCell>
+        <mxCell id="awM36DtQfq4kneNinA8t-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code style=&quot;&quot;&gt;UserResponseDTO&lt;/code&gt;&amp;nbsp;&lt;/b&gt;- Returns safe user details without the password.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="813" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="Ob0cOWBqQRXvWMoWAiFn" name="Page-2">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-1" edge="1" parent="1" source="jbl-Ph_mRdLjv6dbXkOP-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jbl-Ph_mRdLjv6dbXkOP-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;LoginRequestDTO &lt;/b&gt;- Carries submitted username and raw password.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontStyle=5" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;Login (&lt;code style=&quot;&quot;&gt;POST /maib/auth/login&lt;/code&gt;)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="400" x="225" y="49" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-4" edge="1" parent="1" source="jbl-Ph_mRdLjv6dbXkOP-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jbl-Ph_mRdLjv6dbXkOP-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;AuthController &lt;/b&gt;- Routes login credentials to the auth service.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-6" edge="1" parent="1" source="jbl-Ph_mRdLjv6dbXkOP-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jbl-Ph_mRdLjv6dbXkOP-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;AuthService&lt;/b&gt; - Loads the user, verifies status/password, and issues a JWT.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-8" edge="1" parent="1" source="jbl-Ph_mRdLjv6dbXkOP-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jbl-Ph_mRdLjv6dbXkOP-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;UserRepository &lt;/b&gt;- Fetches the user record by username.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;LoginResponseDTO &lt;/b&gt;- Returns the JWT, token type.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-11" edge="1" parent="1" source="jbl-Ph_mRdLjv6dbXkOP-12" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jbl-Ph_mRdLjv6dbXkOP-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jbl-Ph_mRdLjv6dbXkOP-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#bac8d3;strokeColor=#23445d;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;JwtUtil&lt;/code&gt;&amp;nbsp;&lt;/b&gt;- Generates and signs the Bearer token.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="775" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="CwuaCv218_IiyXJCRmQU" name="Page-3">
+    <mxGraphModel dx="2258" dy="1332" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-1" edge="1" parent="1" source="jFiVaHiSMGZ99iOS_Adx-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jFiVaHiSMGZ99iOS_Adx-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#ffcc99;strokeColor=#36393d;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;SecurityConfig&lt;/code&gt;&amp;nbsp;&lt;/b&gt;-&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;Configures JWT security, public endpoints, and role-based access control&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;.&lt;/span&gt;&lt;br&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="100" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontStyle=5" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;WT &amp;amp; DB Verification&lt;/font&gt;" vertex="1">
+          <mxGeometry height="74" width="532" x="154" y="101" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-4" edge="1" parent="1" source="jFiVaHiSMGZ99iOS_Adx-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jFiVaHiSMGZ99iOS_Adx-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;gradientColor=#ea6b66;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;JwtFilter&lt;/code&gt;&amp;nbsp;&lt;/b&gt;- Validates token, checks DB user &amp;amp; &lt;code&gt;UserStatus.ACTIVE&lt;/code&gt;, sets &lt;code&gt;ROLE_*&lt;/code&gt; authority.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="100" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-6" edge="1" parent="1" source="jFiVaHiSMGZ99iOS_Adx-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="jFiVaHiSMGZ99iOS_Adx-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#bac8d3;strokeColor=#23445d;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;JwtUtil&lt;/code&gt;&amp;nbsp;&lt;/b&gt;- Verifies signature and extracts the subject username.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="100" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="jFiVaHiSMGZ99iOS_Adx-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;UserRepository&lt;/code&gt;&amp;nbsp;&lt;/b&gt;- Supplies current account status and role on every request.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="100" y="750" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="R5lGV-4zvcjzlbbsb1gh" name="Page-4">
+    <mxGraphModel dx="2258" dy="1332" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="HlnwaZzaxupON-abcutR-1" edge="1" parent="1" source="HlnwaZzaxupON-abcutR-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="HlnwaZzaxupON-abcutR-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;DepositWithdrawRequestDTO&lt;/code&gt;&amp;nbsp;&lt;/b&gt;-&amp;nbsp;Carries &lt;code&gt;amount&lt;/code&gt;, &lt;code&gt;channel&lt;/code&gt;, and optional &lt;code&gt;remarks&lt;/code&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="211" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontStyle=5" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;Deposit &amp;amp; Withdraw (&lt;code style=&quot;&quot;&gt;POST /maib/transactions/deposit&lt;/code&gt;, &lt;code style=&quot;&quot;&gt;/withdraw&lt;/code&gt;)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="510" x="170" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-4" edge="1" parent="1" source="HlnwaZzaxupON-abcutR-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="HlnwaZzaxupON-abcutR-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;TransactionController&lt;/code&gt;&amp;nbsp;&lt;/b&gt;-&amp;nbsp;Maps deposit and withdrawal routes to distinct service actions.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="371" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-6" edge="1" parent="1" source="HlnwaZzaxupON-abcutR-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="HlnwaZzaxupON-abcutR-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;TransactionService&lt;/code&gt; &lt;/b&gt;- Checks balance/rules, computes new balance.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="531" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-8" edge="1" parent="1" source="HlnwaZzaxupON-abcutR-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="HlnwaZzaxupON-abcutR-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;UserRepository&lt;/code&gt; &lt;/b&gt;- Reads and updates the account balance.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="691" as="geometry" />
+        </mxCell>
+        <mxCell id="HlnwaZzaxupON-abcutR-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;code&gt;TransactionRepository&lt;/code&gt; &lt;/b&gt;- Records deposit/withdrawal history in MySQL.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="851" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xzcDN4P7fjbV3h1EhyrV" name="Page-5">
+    <mxGraphModel dx="1731" dy="1021" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-1" edge="1" parent="1" source="vj2Hq8qAAPJsj9z9E3pW-2" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="vj2Hq8qAAPJsj9z9E3pW-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code&gt;TransferRequestDTO&lt;/code&gt;&amp;nbsp;- Captures beneficiary account, addresses, amount, purpose, channel, and remarks.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontStyle=5" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;Transfer (&lt;code style=&quot;&quot;&gt;POST /maib/transactions/transfer&lt;/code&gt;)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="500" x="175" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-4" edge="1" parent="1" source="vj2Hq8qAAPJsj9z9E3pW-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="vj2Hq8qAAPJsj9z9E3pW-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code&gt;TransactionController&lt;/code&gt;&amp;nbsp;- Receives transfer payload for the authenticated sender.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-6" edge="1" parent="1" source="vj2Hq8qAAPJsj9z9E3pW-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="vj2Hq8qAAPJsj9z9E3pW-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code&gt;TransactionService&lt;/code&gt;&amp;nbsp;- Validates sender/beneficiary accounts and resolves beneficiary name.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-8" edge="1" parent="1" source="vj2Hq8qAAPJsj9z9E3pW-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="vj2Hq8qAAPJsj9z9E3pW-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code&gt;UserRepository&lt;/code&gt;&amp;nbsp;- Loads both accounts and updates balances.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="vj2Hq8qAAPJsj9z9E3pW-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;code&gt;TransactionRepository&lt;/code&gt;&amp;nbsp;- Persists transfer audit records.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="640" x="105" y="830" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
