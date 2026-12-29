@@ -1,16 +1,19 @@
 package com.maib.service;
 
 import java.math.BigDecimal;
+import java.nio.file.AccessDeniedException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.maib.dto.DepositWithdrawRequestDTO;
 import com.maib.dto.TransferRequestDTO;
+import com.maib.dto.UpdateTransactionRequestDTO;
 import com.maib.exception.InsufficientBalanceException;
 import com.maib.exception.ResourceNotFoundException;
 import com.maib.model.Transaction;
@@ -140,6 +143,59 @@ public class TransactionService {
 				beneficiary.getAccountNumber(), request.getAmount(), baseRef);
 
 		return debitTx;
+	}
+
+	@Transactional
+	public Transaction updateTransaction(Integer txId, UpdateTransactionRequestDTO request,
+			Authentication authentication) throws AccessDeniedException {
+		Transaction tx = transactionRepository.findById(txId)
+				.orElseThrow(() -> new ResourceNotFoundException("Transaction not found"));
+
+		User currentUser = getCurrentUser(authentication);
+		validateOwnershipOrAdmin(tx, currentUser, authentication);
+
+		if ("DELETED".equalsIgnoreCase(tx.getStatus())) {
+			throw new IllegalStateException("Cannot update a deleted transaction");
+		}
+
+		String newRemarks = (request.getRemarks() != null) ? request.getRemarks() : tx.getRemarks();
+		String newPurpose = (request.getPurpose() != null) ? request.getPurpose() : tx.getPurpose();
+
+		transactionRepository.updateMetadata(txId, newRemarks, newPurpose);
+		return transactionRepository.findById(txId)
+				.orElseThrow(() -> new ResourceNotFoundException("Transaction not found"));
+	}
+
+	@Transactional
+	public void deleteTransaction(Integer txId, Authentication authentication) throws AccessDeniedException {
+		Transaction tx = transactionRepository.findById(txId)
+				.orElseThrow(() -> new ResourceNotFoundException("Transaction not found"));
+
+		User currentUser = getCurrentUser(authentication);
+		validateOwnershipOrAdmin(tx, currentUser, authentication);
+
+		if ("DELETED".equalsIgnoreCase(tx.getStatus())) {
+			throw new IllegalStateException("Transaction is already deleted");
+		}
+
+		transactionRepository.softDeleteById(txId);
+	}
+
+	private User getCurrentUser(Authentication authentication) {
+		String username = authentication.getName();
+		return userRepository.findByUsername(username)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found"));
+	}
+
+	private void validateOwnershipOrAdmin(Transaction tx, User currentUser, Authentication authentication)
+			throws AccessDeniedException {
+		boolean isAdmin = authentication.getAuthorities().stream().anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+
+		boolean isOwner = currentUser.getId().equals(tx.getUserId());
+
+		if (!isAdmin && !isOwner) {
+			throw new AccessDeniedException("You do not have permission to modify this transaction");
+		}
 	}
 
 	public List<Transaction> getHistory(String username) {

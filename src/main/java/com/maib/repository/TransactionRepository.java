@@ -1,7 +1,9 @@
 package com.maib.repository;
 
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -18,6 +20,25 @@ public class TransactionRepository {
 	private final JdbcTemplate jdbcTemplate;
 
 	private final RowMapper<Transaction> transactionRowMapper = new BeanPropertyRowMapper<>(Transaction.class);
+
+	private static final String SQL_FIND_BY_ID = """
+			SELECT *
+			FROM transactions
+			WHERE id = ?
+			""";
+
+	private static final String SQL_UPDATE_METADATA = """
+			UPDATE transactions
+			SET remarks = ?,
+			    purpose = ?
+			WHERE id = ?
+			""";
+
+	private static final String SQL_SOFT_DELETE = """
+			UPDATE transactions
+			SET status = 'DELETED'
+			WHERE id = ?
+			""";
 
 	public int save(Transaction tx) {
 		String sql = """
@@ -43,5 +64,22 @@ public class TransactionRepository {
 	public List<Transaction> findAll() {
 		String sql = "SELECT * FROM transactions ORDER BY created_at DESC, transaction_id DESC";
 		return jdbcTemplate.query(sql, transactionRowMapper);
+	}
+
+	public Optional<Transaction> findById(Integer id) {
+		try {
+			Transaction tx = jdbcTemplate.queryForObject(SQL_FIND_BY_ID, transactionRowMapper, id);
+			return Optional.ofNullable(tx);
+		} catch (EmptyResultDataAccessException e) {
+			return Optional.empty();
+		}
+	}
+
+	public int updateMetadata(Integer id, String remarks, String purpose) {
+		return jdbcTemplate.update(SQL_UPDATE_METADATA, remarks, purpose, id);
+	}
+
+	public int softDeleteById(Integer id) {
+		return jdbcTemplate.update(SQL_SOFT_DELETE, id);
 	}
 }
