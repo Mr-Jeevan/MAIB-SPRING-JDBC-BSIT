@@ -35,16 +35,28 @@ public class AuthTokenRepository {
 			WHERE token_hash = ?
 			""";
 
+	private static final String SQL_REVOKE_ALL_BY_USER = """
+			UPDATE auth_tokens
+			SET revoked = 1
+			WHERE user_id = ? AND revoked = 0
+			""";
+
 	private static final String SQL_DELETE_EXPIRED_OR_REVOKED = """
 			DELETE FROM auth_tokens
 			WHERE expires_at < ? OR revoked = 1
 			""";
 
+	private static final String SQL_DELETE_EXPIRED_OR_REVOKED_BATCH = """
+			DELETE FROM auth_tokens
+			WHERE expires_at < ? OR revoked = 1
+			LIMIT ?
+			""";
+
 	private final JdbcTemplate jdbcTemplate;
 
-	private static final RowMapper<AuthToken> ROW_MAPPER = (ResultSet rs, int rowNum) -> mapRow(rs);
+	private static final RowMapper<AuthToken> ROW_MAPPER = AuthTokenRepository::mapRow;
 
-	public int insert(Long userId, String tokenHash, String tokenType, Instant expiresAt, boolean revoked) {
+	public int insert(Integer userId, String tokenHash, String tokenType, Instant expiresAt, boolean revoked) {
 		return jdbcTemplate.update(SQL_INSERT, userId, tokenHash, tokenType, Timestamp.from(expiresAt),
 				revoked ? 1 : 0);
 	}
@@ -57,18 +69,32 @@ public class AuthTokenRepository {
 		return jdbcTemplate.update(SQL_REVOKE_BY_HASH, tokenHash);
 	}
 
+	public int revokeAllByUserId(Integer userId) {
+		return jdbcTemplate.update(SQL_REVOKE_ALL_BY_USER, userId);
+	}
+
 	public int deleteExpiredOrRevoked(Instant cutoff) {
 		return jdbcTemplate.update(SQL_DELETE_EXPIRED_OR_REVOKED, Timestamp.from(cutoff));
 	}
 
-	private static AuthToken mapRow(ResultSet rs) throws SQLException {
+	public int deleteExpiredOrRevokedBatch(Instant cutoff, int limit) {
+		return jdbcTemplate.update(SQL_DELETE_EXPIRED_OR_REVOKED_BATCH, Timestamp.from(cutoff), limit);
+	}
+
+	private static AuthToken mapRow(ResultSet rs, int rowNum) throws SQLException {
 		AuthToken token = new AuthToken();
 		token.setId(rs.getLong("id"));
-		token.setUserId(rs.getLong("user_id"));
+		token.setUserId(rs.getInt("user_id"));
 		token.setTokenHash(rs.getString("token_hash"));
 		token.setTokenType(rs.getString("token_type"));
-		token.setExpiresAt(rs.getTimestamp("expires_at").toInstant());
+
+		Timestamp expires = rs.getTimestamp("expires_at");
+		if (expires != null) {
+			token.setExpiresAt(expires.toInstant());
+		}
+
 		token.setRevoked(rs.getInt("revoked") == 1);
+
 		Timestamp created = rs.getTimestamp("created_at");
 		if (created != null) {
 			token.setCreatedAt(created.toInstant());

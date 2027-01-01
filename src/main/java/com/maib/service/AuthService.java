@@ -2,6 +2,7 @@ package com.maib.service;
 
 import java.math.BigDecimal;
 import java.security.SecureRandom;
+import java.time.Instant;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,7 @@ public class AuthService {
 	private final JwtUtil jwtUtil;
 	private final UserRepository userRepository;
 	private final AesEncryptionUtil aesEncryptionUtil;
+	private final AuthTokenService authTokenService;
 	private static final SecureRandom RANDOM = new SecureRandom();
 
 	@Transactional
@@ -70,6 +72,7 @@ public class AuthService {
 		return mapToUserResponseDTO(savedUser);
 	}
 
+	@Transactional
 	public LoginResponseDTO login(LoginRequestDTO request) {
 		User user = userRepository.findByUsername(request.getUsername())
 				.orElseThrow(() -> new InvalidCredentialsException("Invalid username or password"));
@@ -86,8 +89,10 @@ public class AuthService {
 		}
 
 		String token = jwtUtil.generateToken(user.getUsername(), user.getRole());
+		Instant expiresAt = jwtUtil.getExpirationInstant(token);
+		authTokenService.saveToken(user.getId(), token, "ACCESS", expiresAt);
 
-		log.info("User Aunthenticated and generated token{}", user.getUsername(), user.getRole());
+		log.info("User authenticated and generated token | username={} | role={}", user.getUsername(), user.getRole());
 
 		// 5. Return JWT + safe user metadata
 		return LoginResponseDTO.builder().token(token).tokenType("Bearer").username(user.getUsername())

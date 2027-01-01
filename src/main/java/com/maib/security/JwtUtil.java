@@ -1,6 +1,7 @@
 package com.maib.security;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Date;
 
 import javax.crypto.SecretKey;
@@ -36,7 +37,7 @@ public class JwtUtil {
 
 	public String generateToken(String username, String role) {
 		Date now = new Date();
-		Date expiryDate = new Date(now.getTime() + jwtExpirationMs);
+		Date expiryDate = new Date(now.getTime() + jwtExpirationMs); // learn this
 
 		return Jwts.builder().subject(username).claim("role", role).issuedAt(now).expiration(expiryDate)
 				.signWith(signingKey).compact();
@@ -48,6 +49,15 @@ public class JwtUtil {
 
 	public String extractRole(String token) {
 		return parseClaims(token).get("role", String.class);
+	}
+
+	public Date extractExpiration(String token) {
+		return parseClaims(token).getExpiration();
+	}
+
+	public Instant getExpirationInstant(String token) {
+		Date expiration = extractExpiration(token);
+		return expiration != null ? expiration.toInstant() : Instant.now().plusMillis(jwtExpirationMs);
 	}
 
 	public boolean validateToken(String token) {

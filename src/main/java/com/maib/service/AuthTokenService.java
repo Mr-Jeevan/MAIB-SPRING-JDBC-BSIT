@@ -23,7 +23,7 @@ public class AuthTokenService {
 	private final AuthTokenRepository authTokenRepository;
 
 	@Transactional
-	public void saveToken(Long userId, String rawToken, String tokenType, Instant expiresAt) {
+	public void saveToken(Integer userId, String rawToken, String tokenType, Instant expiresAt) {
 		String hash = sha256(rawToken);
 		try {
 			authTokenRepository.insert(userId, hash, tokenType, expiresAt, false);
@@ -34,8 +34,10 @@ public class AuthTokenService {
 
 	public boolean isTokenActive(String rawToken) {
 		String hash = sha256(rawToken);
+		Instant now = Instant.now();
 		return authTokenRepository.findByTokenHash(hash)
-				.map(t -> !t.isRevoked() && t.getExpiresAt().isAfter(Instant.now())).orElse(false);
+				.map(t -> !t.isRevoked() && t.getExpiresAt() != null && t.getExpiresAt().isAfter(now))
+				.orElse(false);
 	}
 
 	@Transactional
@@ -44,8 +46,28 @@ public class AuthTokenService {
 	}
 
 	@Transactional
+	public int revokeAllTokens(Integer userId) {
+		return authTokenRepository.revokeAllByUserId(userId);
+	}
+
+	@Transactional
 	public int purgeExpiredTokens() {
 		return authTokenRepository.deleteExpiredOrRevoked(Instant.now());
+	}
+
+	@Transactional
+	public int purgeExpiredTokensInBatches(int batchSize, int maxBatches) {
+		Instant cutoff = Instant.now();
+		int totalDeleted = 0;
+
+		for (int i = 0; i < maxBatches; i++) {
+			int deleted = authTokenRepository.deleteExpiredOrRevokedBatch(cutoff, batchSize);
+			totalDeleted += deleted;
+			if (deleted < batchSize) {
+				break;
+			}
+		}
+		return totalDeleted;
 	}
 
 	private String sha256(String value) {
