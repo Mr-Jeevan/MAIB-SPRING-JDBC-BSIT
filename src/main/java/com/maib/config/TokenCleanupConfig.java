@@ -25,6 +25,7 @@ public class TokenCleanupConfig {
 	@Bean
 	public JobDetail tokenCleanupJobDetail() {
 		return JobBuilder.newJob(TokenCleanupJob.class).withIdentity("tokenCleanupJob", "maib-token-maintenance")
+				.storeDurably()
 				.build();
 	}
 
